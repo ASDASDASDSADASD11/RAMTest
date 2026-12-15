@@ -322,9 +322,10 @@ mod tests {
         assert_eq!(history.count().unwrap(), 2);
         assert!(history.delete(first).unwrap());
         assert_eq!(history.count().unwrap(), 1);
+        assert!(history.load(second).unwrap().is_some());
         assert_eq!(history.clear().unwrap(), 1);
         assert_eq!(history.count().unwrap(), 0);
-        assert!(history.load(second).unwrap().is_some());
+        assert!(history.load(second).unwrap().is_none());
     }
 
     #[test]

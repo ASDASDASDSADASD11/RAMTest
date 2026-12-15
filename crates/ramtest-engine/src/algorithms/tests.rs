@@ -214,7 +214,7 @@ fn block_stride_detects_a_flipped_bit() {
 
 #[test]
 fn retention_detects_a_flipped_bit() {
-    let target = 4096 + 4096 + 17;
+    let target = 4096 + 17;
     let mut bench = Bench::new(WORDS);
     bench.drive(Algorithm::Retention, Phase::Fill);
     bench.corrupt(target);

@@ -222,7 +222,7 @@ mod tests {
     #[test]
     fn small_allocations_are_split_safely() {
         let mut config = EngineConfig::standard();
-        config.memory = MemorySpec::Megabytes { megabytes: 9 };
+        config.memory = MemorySpec::Megabytes { megabytes: 24 };
         config.workers = WorkerSpec::Manual { threads: 8 };
         let plan = plan(&config, info(4096), 8).unwrap();
         assert!(plan.workers < 8, "workers should be reduced");
