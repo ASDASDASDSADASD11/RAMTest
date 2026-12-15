@@ -63,6 +63,13 @@ jobs:
       - name: Build the command line tool
         run: cargo build --release -p ramtest-cli
 
+      - name: Read the version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
       - name: Collect artifacts
         shell: pwsh
         run: |
@@ -97,10 +104,15 @@ jobs:
           path: artifacts/*
           if-no-files-found: error
 
-      - name: Publish release assets (tags v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      # A push to main (or a v* tag) publishes the release with the compiled
+      # portable exe, portable zip, installer and CLI as its assets. The tag is
+      # v<version> from package.json, or the pushed tag itself.
+      - name: Publish release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.version.outputs.version) }}
+          name: RAMTest ${{ steps.version.outputs.version }}
           generate_release_notes: true
           files: artifacts/*
           fail_on_unmatched_files: true

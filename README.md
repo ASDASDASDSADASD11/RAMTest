@@ -225,8 +225,10 @@ nothing is shown. The integration is never required for a test.
    Windows, runs `tauri build` (portable exe + NSIS installer), builds the CLI,
    collects `RAMTest-<version>-portable.exe`, `RAMTest-<version>-portable.zip`
    (exe + CLI + `ramtest.portable` marker), `RAMTest-<version>-setup.exe` and
-   `ramtest-cli-<version>.exe`, uploads them as workflow artifacts, and on a
-   `v*` tag publishes them as GitHub release assets.
+   `ramtest-cli-<version>.exe`, uploads them as workflow artifacts, and
+   publishes them as GitHub release assets under the tag `v<version>` (or the
+   pushed `v*` tag). Releases:
+   <https://github.com/ASDASDASDSADASD11/RAMTest/releases>.
 
 ---
 
