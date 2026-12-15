@@ -57,9 +57,9 @@ fn now_ms() -> u64 {
         .unwrap_or(0)
 }
 
-/// Emit without letting a panicking listener kill the monitor: a UI that
-/// throws must never leave a test running forever.
-fn emit(shared: &Shared, event: EngineEvent) {
+/// Deliver an event without letting a panicking listener kill the monitor: a
+/// UI that throws must never leave a test running forever.
+fn deliver(shared: &Shared, event: EngineEvent) {
     let emitter = Arc::clone(&shared.emit);
     let _ = catch_unwind(AssertUnwindSafe(move || emitter(event)));
 }
@@ -194,7 +194,7 @@ impl FaultSink for WorkerSink {
         };
 
         if kept {
-            emit(&self.shared, EngineEvent::Error(record));
+            deliver(&self.shared, EngineEvent::Error(record));
         }
     }
 }
@@ -330,7 +330,7 @@ fn monitor(shared: Arc<Shared>) {
             }
         }
 
-        emit(&shared, EngineEvent::Progress(shared.progress()));
+        deliver(&shared, EngineEvent::Progress(shared.progress()));
 
         if shared.alive.load(Ordering::SeqCst) == 0 {
             break;
@@ -343,7 +343,7 @@ fn monitor(shared: Arc<Shared>) {
         *slot = Some(report.clone());
     }
     shared.set_state(RunState::Finished);
-    emit(&shared, EngineEvent::Finished(Box::new(report)));
+    deliver(&shared, EngineEvent::Finished(Box::new(report)));
 }
 
 fn assemble(shared: &Arc<Shared>) -> RunReport {
@@ -546,7 +546,7 @@ impl Test {
             coverage,
         });
 
-        emit(
+        deliver(
             &shared,
             EngineEvent::Started {
                 plan: plan.clone(),
@@ -623,7 +623,7 @@ impl Test {
         self.shared.gate.pause();
         self.shared.set_state(RunState::Paused);
         let progress = self.shared.progress();
-        emit(&self.shared, EngineEvent::Progress(progress));
+        deliver(&self.shared, EngineEvent::Progress(progress));
     }
 
     pub fn resume(&self) {
@@ -633,7 +633,7 @@ impl Test {
         self.shared.gate.resume();
         self.shared.set_state(RunState::Running);
         let progress = self.shared.progress();
-        emit(&self.shared, EngineEvent::Progress(progress));
+        deliver(&self.shared, EngineEvent::Progress(progress));
     }
 
     /// Stop the run and keep what was verified so far. The report says it was
