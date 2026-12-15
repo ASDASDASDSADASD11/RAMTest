@@ -145,7 +145,8 @@ fn make_emitter(app: &AppHandle) -> Emitter {
         let kind = notice.kind.clone();
         let beep = if kind == "error" {
             let state = handle.state::<AppState>();
-            lock(&state.settings).beep_on_error
+            let value = lock(&state.settings).beep_on_error;
+            value
         } else {
             false
         };
