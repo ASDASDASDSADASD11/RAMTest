@@ -1,0 +1,11 @@
+{
+  "identifier": "default",
+  "description": "The main window: engine events and the save dialog for exports.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "dialog:default"
+  ]
+}

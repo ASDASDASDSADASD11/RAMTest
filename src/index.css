@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 6% 4%;
+    --surface: 240 4% 7%;
+    --elevated: 240 4% 9%;
+    --border: 240 4% 15%;
+    --foreground: 240 5% 92%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 4% 56%;
+    --accent: 38 72% 63%;
+    --accent-foreground: 40 30% 8%;
+    --ok: 148 42% 55%;
+    --warn: 38 82% 60%;
+    --danger: 4 66% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on, "cv01" on;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+  }
+
+  /* A thin, quiet scrollbar: the interface is dense, not scroll-heavy. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 3px solid hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hairline {
+    border-color: hsl(var(--border) / 0.8);
+  }
+
+  .panel {
+    @apply rounded-lg border border-border/80 bg-surface;
+  }
+}

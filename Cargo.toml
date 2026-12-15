@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = ["crates/ramtest-engine", "crates/ramtest-cli", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["RAMTest contributors"]
+repository = "https://github.com/example/ramtest"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+# The engine's inner loops are sensitive to bounds/overflow checks; keep them off
+# in release so measured throughput reflects real memory speed, not debug guards.
+overflow-checks = false
+debug-assertions = false
+
+[profile.test]
+opt-level = 2

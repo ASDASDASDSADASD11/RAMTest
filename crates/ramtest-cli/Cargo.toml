@@ -1,0 +1,18 @@
+[package]
+name = "ramtest-cli"
+description = "RAMTest command line: start a memory test, export results, read the history"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ramtest-cli"
+path = "src/main.rs"
+
+[dependencies]
+ramtest-engine = { path = "../ramtest-engine" }
+clap = { version = "4", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }

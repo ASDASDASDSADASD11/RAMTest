@@ -1,0 +1,33 @@
+[package]
+name = "ramtest"
+description = "RAMTest — a memory stress tester for Windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+default-run = "ramtest"
+
+[lib]
+name = "ramtest_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+png = "0.17"
+ico = "0.3"
+
+[dependencies]
+ramtest-engine = { path = "../crates/ramtest-engine" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[features]
+default = []
