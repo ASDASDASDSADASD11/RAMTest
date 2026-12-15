@@ -528,7 +528,7 @@ unsafe fn compare_avx2(src: *const u64, expected: &[u64; 8], len: usize) -> usiz
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "sse2")]
 unsafe fn fill_sse2(dst: *mut u64, values: &[u64; 8], len: usize) {
-    use core::arch::x86_64::{__m128i, _mm_storeu_si128};
+    use core::arch::x86_64::{__m128i, _mm_loadu_si128, _mm_storeu_si128};
     let mut i = 0;
     while i + 2 <= len {
         let v = _mm_loadu_si128(values.as_ptr().add(i) as *const __m128i);

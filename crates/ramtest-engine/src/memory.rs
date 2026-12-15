@@ -154,10 +154,9 @@ pub fn plan(config: &EngineConfig, info: MemoryInfo, logical_cpus: usize) -> Res
     }
 
     let allocated: u64 = per_worker.iter().sum();
-    if per_worker.iter().any(|&shared| shared < MIN_WORKER_BYTES) && workers > 1 {
+    if per_worker.iter().any(|&share| share < MIN_WORKER_BYTES) && workers > 1 {
         // Fall back to a single worker rather than hand out cache-sized splits.
         per_worker = vec![round_down_page(bytes)];
-        workers = 1;
         note = Some(String::from(
             "a single worker: the allocation is too small to split into meaningful shares",
         ));

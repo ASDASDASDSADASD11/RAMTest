@@ -144,12 +144,14 @@ where
     best
 }
 
-/// Dependent-load latency: walk a single cycle of random indices, so every
-/// load depends on the previous one and the cache cannot hide the misses.
-fn latency(region: &mut Region, words: usize) -> f64 {
+/// Dependent-load latency over the region's words: walk a single cycle of
+/// random indices, so every load depends on the previous one and the cache
+/// cannot hide the misses.
+fn latency(region: &Region, words: usize) -> f64 {
     if words < 2 {
         return 0.0;
     }
+    let _ = region;
     // Build one cycle through every word: a random permutation of 0..words.
     let mut next: Vec<u64> = (0..words as u64).collect();
     let mut state = 0x9E37_79B9_7F4A_7C15u64;
