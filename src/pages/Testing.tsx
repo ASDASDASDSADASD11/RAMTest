@@ -93,7 +93,7 @@ export function TestingPage() {
   }, [progress]);
 
   const active = running || starting;
-  const coverage = report ? report.coverage_percent : progress?.coverage_percent ?? 0;
+  const coveragePercent = report ? report.coverage_percent : progress?.coverage_percent ?? 0;
   const errorCount = report ? report.errors_total : progress?.errors ?? 0;
   const elapsed = report ? report.duration_ms : progress?.elapsed_ms ?? 0;
   const throughput = report ? report.throughput_avg_mbps : progress?.throughput_mbps ?? 0;
@@ -252,7 +252,7 @@ export function TestingPage() {
       <section className="panel">
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
           <CoverageRing
-            value={coverage}
+            value={coveragePercent}
             tone={tone}
             label={ringLabel}
             caption={
@@ -309,8 +309,8 @@ export function TestingPage() {
               />
               <StatTile
                 label="Coverage"
-                value={formatPercent(coverage)}
-                tone={coverage >= 100 ? "ok" : "accent"}
+                value={formatPercent(coveragePercent)}
+                tone={coveragePercent >= 100 ? "ok" : "accent"}
                 hint="pages verified at least once"
               />
               <StatTile
